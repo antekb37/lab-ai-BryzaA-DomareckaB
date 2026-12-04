@@ -16,10 +16,10 @@ def srednie_hr(df):
     Returns:
         float: srednie tetno w bpm.
     """
-    wartosci = df["HR (bpm)"].dropna()
-    if wartosci.empty:
+    hr = df["HR (bpm)"].dropna()
+    if hr.empty:
         return float("nan")
-    return float(wartosci.mean())
+    return float(hr.mean())
 
 
 def maks_hr(df):
@@ -31,7 +31,7 @@ def maks_hr(df):
     Returns:
         float: maksymalne tetno w bpm.
     """
-    wartosci = df["HR (bpm)"].dropna()
-    if wartosci.empty:
+    hr = df["HR (bpm)"].dropna()
+    if hr.empty:
         return float("nan")
-    return float(wartosci.max())
+    return float(hr.max())
