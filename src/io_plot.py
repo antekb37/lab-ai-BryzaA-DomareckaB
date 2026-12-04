@@ -24,7 +24,11 @@ def wczytaj_dane(sciezka):
     Returns:
         pandas.DataFrame: wczytane dane.
     """
-    return pd.read_csv(sciezka)
+    df = pd.read_csv(sciezka)
+    df = df.dropna(subset=["HR (bpm)"])
+    df = df[df["HR (bpm)"].between(30, 220, inclusive="both")]
+    df = df.drop_duplicates(subset=["czas (s)"], keep="first")
+    return df.reset_index(drop=True)
 
 
 def rysuj_wykres(df, plik_wyjsciowy):
